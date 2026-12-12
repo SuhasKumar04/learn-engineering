@@ -8,7 +8,7 @@ interface Props {
 	active?: 'home' | 'roadmap' | 'lessons';
 }
 const { title, description = 'Free, practical lessons on software engineering and machine learning.', active = 'home' } = Astro.props;
-const fullTitle = title ? `${title} | Learn Engineering` : 'Learn Engineering';
+const fullTitle = title ? `${title} | NicheCoder` : 'NicheCoder';
 ---
 
 <!doctype html>
@@ -23,7 +23,7 @@ const fullTitle = title ? `${title} | Learn Engineering` : 'Learn Engineering';
 	<body>
 		<header class="nav">
 			<div class="container">
-				<a href={url()} class="logo"><span class="logo-mark">LE</span>Learn Engineering</a>
+				<a href={url()} class="logo"><span class="logo-mark">NC</span>NicheCoder</a>
 				<nav class="nav-links">
 					<a href={url('roadmap/')} class:list={{ active: active === 'roadmap' }}>Roadmap</a>
 					<a href={url('lessons/')} class:list={{ active: active === 'lessons' }}>Lessons</a>
@@ -37,7 +37,7 @@ const fullTitle = title ? `${title} | Learn Engineering` : 'Learn Engineering';
 		</main>
 		<footer class="footer">
 			<div class="container">
-				<span>© {new Date().getFullYear()} Learn Engineering · Free forever · Lessons licensed CC BY-NC-SA 4.0</span>
+				<span>© {new Date().getFullYear()} NicheCoder · Free forever · Lessons licensed CC BY-NC-SA 4.0</span>
 				<span><a href={url('about/')}>About</a> · <a href="https://github.com/SuhasKumar04/learn-engineering">GitHub</a></span>
 			</div>
 		</footer>

@@ -1,4 +1,4 @@
-# Learn Engineering
+# NicheCoder
 
 Free, practical lessons on software engineering and machine learning. Built with [Astro Starlight](https://starlight.astro.build) and hosted on GitHub Pages.
 

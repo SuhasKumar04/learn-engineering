@@ -15,7 +15,7 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: 'Learn Engineering',
+			title: 'NicheCoder',
 			description: 'Free, practical lessons on software engineering and machine learning.',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/SuhasKumar04/learn-engineering' },

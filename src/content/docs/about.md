@@ -3,7 +3,7 @@ title: About
 description: What this site is and how it's written.
 ---
 
-**Learn Engineering** is a free library of written lessons on software engineering and machine learning. It's for people trying to break into tech and for engineers who want to fill in gaps.
+**NicheCoder** is a free library of written lessons on software engineering and machine learning. It's for people trying to break into tech and for engineers who want to fill in gaps.
 
 - **Free, forever.** No accounts, no paywall, no ads.
 - **Intuition first.** Each lesson explains *why* before *how*, and uses math only where it really helps.
