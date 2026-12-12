@@ -1,0 +1,37 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { level, prerequisites, topic } = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isLesson = Boolean(topic);
+---
+
+<Default />
+{
+	isLesson && (
+		<div class="lesson-meta">
+			{level && <span class={`level-badge level-${level}`}>{level}</span>}
+			<label class="mark-done">
+				<input type="checkbox" class="check" data-lesson={entry.id} />
+				<span>Mark as complete</span>
+			</label>
+			{prerequisites.length > 0 && (
+				<span class="prereqs">
+					Read first:{' '}
+					{prerequisites.map((slug, i) => (
+						<>
+							{i > 0 && ', '}
+							<a href={`${base}/${slug}/`}>{slug.split('/').pop()?.replaceAll('-', ' ')}</a>
+						</>
+					))}
+				</span>
+			)}
+		</div>
+	)
+}
+
+<script>
+	import { initProgress } from '../scripts/progress';
+	initProgress();
+</script>

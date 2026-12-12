@@ -1,0 +1,93 @@
+---
+import Site from '../layouts/Site.astro';
+import { resolveTracks } from '../data/lessons';
+
+const tracks = await resolveTracks();
+---
+
+<Site title="Lessons" active="lessons" description="Every lesson, with difficulty levels and progress tracking.">
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Lessons</span>
+			<h2>All lessons</h2>
+			<p class="lead">Check off lessons as you finish them. Your progress is saved in this browser.</p>
+
+			<div class="filters" role="group" aria-label="Filter by level">
+				{['all', 'beginner', 'intermediate', 'advanced'].map((f) => (
+					<button class:list={['filter', { on: f === 'all' }]} data-filter={f}>{f}</button>
+				))}
+			</div>
+
+			{
+				tracks.map((t) => (
+					<div class="card table-card">
+						<div class="table-head progress" data-progress={t.all.filter((l) => l.published).map((l) => l.slug).join(',')}>
+							<h3>{t.icon} {t.title}</h3>
+							<span class="count" data-progress-text />
+							<div class="bar"><span /></div>
+						</div>
+						<table>
+							<thead>
+								<tr><th class="c-status">Status</th><th>Lesson</th><th class="c-topic">Topic</th><th class="c-level">Level</th></tr>
+							</thead>
+							<tbody>
+								{t.rows.flat().flatMap((node) =>
+									node.lessons.map((l) => (
+										<tr data-level={l.level ?? 'soon'} class:list={{ soon: !l.published }}>
+											<td class="c-status">
+												<input type="checkbox" class="check" data-lesson={l.slug} disabled={!l.published} aria-label={`Mark ${l.title} complete`} />
+											</td>
+											<td>{l.published ? <a href={l.href}>{l.title}</a> : l.title}</td>
+											<td class="c-topic">{node.title}</td>
+											<td class="c-level">
+												{l.published ? l.level && <span class={`pill pill-${l.level}`}>{l.level}</span> : <span class="pill pill-soon">soon</span>}
+											</td>
+										</tr>
+									)),
+								)}
+							</tbody>
+						</table>
+					</div>
+				))
+			}
+		</div>
+	</section>
+</Site>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+	buttons.forEach((b) =>
+		b.addEventListener('click', () => {
+			buttons.forEach((x) => x.classList.toggle('on', x === b));
+			const f = b.dataset.filter;
+			document.querySelectorAll<HTMLTableRowElement>('tr[data-level]').forEach((r) => {
+				r.hidden = f !== 'all' && r.dataset.level !== f;
+			});
+		}),
+	);
+</script>
+
+<style>
+	.filters { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+	.filter {
+		font: inherit; text-transform: capitalize; padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer;
+		background: var(--card); color: var(--muted); border: 1px solid var(--border);
+	}
+	.filter.on { background: var(--accent); color: white; border-color: var(--accent); }
+	.table-card { padding: 0; overflow: hidden; }
+	.table-head { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1rem; align-items: center; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); }
+	.table-head h3 { margin: 0; }
+	.table-head .bar { grid-column: 1 / -1; }
+	.count { color: var(--muted); font-size: 0.9rem; }
+	table { width: 100%; border-collapse: collapse; }
+	th { text-align: left; color: var(--muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.8rem 1.5rem; }
+	td { padding: 0.85rem 1.5rem; border-top: 1px solid var(--border); }
+	tbody tr:hover { background: var(--card-hover); }
+	td a { font-weight: 500; }
+	td a:hover { color: var(--accent); }
+	tr.soon td { color: var(--muted); }
+	.c-status { width: 80px; }
+	.c-level { width: 130px; }
+	.c-topic { color: var(--muted); }
+	@media (max-width: 640px) { .c-topic { display: none; } th, td { padding: 0.75rem 1rem; } }
+</style>

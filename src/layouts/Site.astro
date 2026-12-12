@@ -1,0 +1,49 @@
+---
+import '../styles/site.css';
+import { url } from '../data/lessons';
+
+interface Props {
+	title?: string;
+	description?: string;
+	active?: 'home' | 'roadmap' | 'lessons';
+}
+const { title, description = 'Free, practical lessons on software engineering and machine learning.', active = 'home' } = Astro.props;
+const fullTitle = title ? `${title} | Learn Engineering` : 'Learn Engineering';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+	</head>
+	<body>
+		<header class="nav">
+			<div class="container">
+				<a href={url()} class="logo"><span class="logo-mark">LE</span>Learn Engineering</a>
+				<nav class="nav-links">
+					<a href={url('roadmap/')} class:list={{ active: active === 'roadmap' }}>Roadmap</a>
+					<a href={url('lessons/')} class:list={{ active: active === 'lessons' }}>Lessons</a>
+					<a href={url('about/')} class="hide-sm">About</a>
+					<a href="https://github.com/SuhasKumar04/learn-engineering" class="hide-sm">GitHub</a>
+				</nav>
+			</div>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer class="footer">
+			<div class="container">
+				<span>© {new Date().getFullYear()} Learn Engineering · Free forever · Lessons licensed CC BY-NC-SA 4.0</span>
+				<span><a href={url('about/')}>About</a> · <a href="https://github.com/SuhasKumar04/learn-engineering">GitHub</a></span>
+			</div>
+		</footer>
+		<script>
+			import { initProgress } from '../scripts/progress';
+			initProgress();
+		</script>
+	</body>
+</html>

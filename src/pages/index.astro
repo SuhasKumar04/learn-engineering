@@ -1,0 +1,121 @@
+---
+import Site from '../layouts/Site.astro';
+import { resolveTracks, url } from '../data/lessons';
+import { comingSoon } from '../data/roadmap';
+
+const tracks = await resolveTracks();
+const totalPublished = tracks.reduce((n, t) => n + t.publishedCount, 0);
+const totalPlanned = tracks.reduce((n, t) => n + t.all.length, 0);
+---
+
+<Site active="home">
+	<section class="hero">
+		<div class="container hero-inner">
+			<div>
+				<span class="eyebrow">Free · No account needed</span>
+				<h1>Learn software &amp; ML engineering <span class="grad">the practical way.</span></h1>
+				<p class="sub">
+					Intuition-first lessons and a clear roadmap for people breaking into tech and engineers filling the
+					gaps. Track your progress as you go.
+				</p>
+				<div class="ctas">
+					<a class="btn btn-primary" href={url('roadmap/')}>View the roadmap →</a>
+					<a class="btn" href={url('lessons/')}>Browse lessons</a>
+				</div>
+				<div class="stats">
+					<div><strong>{tracks.length + comingSoon.length}</strong><span>tracks</span></div>
+					<div><strong>{totalPlanned}</strong><span>lessons planned</span></div>
+					<div><strong>$0</strong><span>forever</span></div>
+				</div>
+			</div>
+			<div class="preview card" aria-hidden="true">
+				<div class="dots"><i></i><i></i><i></i></div>
+<pre><code><span class="k">from</span> sklearn.linear_model <span class="k">import</span> LinearRegression
+
+model = LinearRegression()
+model.fit(sizes, prices)   <span class="c"># learn w and b</span>
+model.predict([[<span class="n">1300</span>]])    <span class="c"># → 225.4</span></code></pre>
+				<div class="preview-foot">
+					<span class="pill pill-beginner">beginner</span>
+					<span>What is machine learning?</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Tracks</span>
+			<h2>Pick a path</h2>
+			<p class="lead">Each track is a roadmap of short, self-contained lessons. Start at the top or jump to what you need.</p>
+			<div class="grid">
+				{
+					tracks.map((t) => (
+						<a class="card track progress" href={url('roadmap/')} data-progress={t.all.filter((l) => l.published).map((l) => l.slug).join(',')}>
+							<div class="track-icon">{t.icon}</div>
+							<h3>{t.title}</h3>
+							<p>{t.blurb}</p>
+							<div class="track-meta">
+								<span>{t.publishedCount} of {t.all.length} lessons live</span>
+								<span data-progress-text>0 / 0</span>
+							</div>
+							<div class="bar"><span /></div>
+						</a>
+					))
+				}
+				{
+					comingSoon.map((t) => (
+						<div class="card track soon">
+							<div class="track-icon">{t.icon}</div>
+							<span class="pill pill-soon soon-tag">coming soon</span>
+							<h3>{t.title}</h3>
+							<p>{t.blurb}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section how">
+		<div class="container">
+			<span class="eyebrow">How it works</span>
+			<h2>Built for actually learning</h2>
+			<div class="grid">
+				<div class="card feature"><div class="num">01</div><h3>Follow the roadmap</h3><p>Topics are laid out in the order they build on each other, so you always know what to learn next.</p></div>
+				<div class="card feature"><div class="num">02</div><h3>Intuition first</h3><p>Every lesson explains <em>why</em> before <em>how</em>, with worked examples and common pitfalls.</p></div>
+				<div class="card feature"><div class="num">03</div><h3>Track your progress</h3><p>Check off lessons as you finish them. Progress is saved in your browser, with no sign-up.</p></div>
+			</div>
+		</div>
+	</section>
+</Site>
+
+<style>
+	.hero { padding: 5rem 0 3rem; background: radial-gradient(ellipse 80% 60% at 70% 0%, rgba(124, 108, 255, 0.18), transparent 60%); }
+	.hero-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+	h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.035em; margin: 0.8rem 0 1.2rem; }
+	.grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+	.sub { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 0 0 2rem; }
+	.ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+	.stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; }
+	.stats div { display: flex; flex-direction: column; }
+	.stats strong { font-size: 1.6rem; }
+	.stats span { color: var(--muted); font-size: 0.85rem; }
+	.preview { padding: 0; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(124, 108, 255, 0.35); }
+	.dots { display: flex; gap: 6px; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+	.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+	pre { margin: 0; padding: 1.2rem 1.3rem; font-size: 0.85rem; line-height: 1.7; overflow-x: auto; color: var(--text); }
+	.k { color: var(--accent); } .c { color: #6b7280; } .n { color: var(--intermediate); }
+	.preview-foot { display: flex; gap: 0.7rem; align-items: center; padding: 0.9rem 1.3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+	.track h3 { margin: 0.8rem 0 0.4rem; display: flex; align-items: center; gap: 0.6rem; }
+	.track p { color: var(--muted); margin: 0 0 1.2rem; }
+	.track-icon { font-size: 1.8rem; width: 52px; height: 52px; display: grid; place-items: center; background: var(--bg-2); border-radius: 12px; border: 1px solid var(--border); }
+	.track-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+	.soon { opacity: 0.6; position: relative; }
+	.soon-tag { position: absolute; top: 1.5rem; right: 1.5rem; }
+	.how { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+	.feature .num { color: var(--accent); font-weight: 800; font-family: ui-monospace, monospace; }
+	.feature h3 { margin: 0.5rem 0; }
+	.feature p { color: var(--muted); margin: 0; }
+	@media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,58 @@
+/* Match Starlight (lesson pages) to the site theme in src/styles/site.css */
+:root {
+	--sl-color-accent-low: #221d4d;
+	--sl-color-accent: #7c6cff;
+	--sl-color-accent-high: #c9c2ff;
+	--sl-color-white: #e8eaf2;
+	--sl-color-gray-1: #dfe2ec;
+	--sl-color-gray-2: #b8bdcd;
+	--sl-color-gray-3: #9aa0b4;
+	--sl-color-gray-4: #5d6378;
+	--sl-color-gray-5: #262a3a;
+	--sl-color-gray-6: #161925;
+	--sl-color-black: #0a0b10;
+	--sl-color-bg-nav: #0a0b10;
+	--sl-color-bg-sidebar: #0d0f15;
+}
+
+.lesson-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.9rem;
+	margin-top: 0.75rem;
+	font-size: var(--sl-text-sm);
+}
+.level-badge {
+	text-transform: capitalize;
+	padding: 0.15rem 0.65rem;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 0.75rem;
+}
+.level-beginner { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+.level-intermediate { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+.level-advanced { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+.prereqs { color: var(--sl-color-gray-3); }
+.prereqs a { text-transform: capitalize; }
+
+.mark-done {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+	padding: 0.25rem 0.75rem 0.25rem 0.4rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 999px;
+	color: var(--sl-color-gray-2);
+}
+.mark-done:hover { border-color: var(--sl-color-accent); }
+.mark-done input.check {
+	appearance: none; width: 18px; height: 18px; margin: 0; border-radius: 5px;
+	border: 2px solid var(--sl-color-gray-4); display: grid; place-items: center; cursor: pointer;
+}
+.mark-done input.check:checked { background: #34d399; border-color: #34d399; }
+.mark-done input.check:checked::after { content: '✓'; color: #0a0b10; font-size: 12px; font-weight: 900; }
+.mark-done:has(input:checked) { color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; }
